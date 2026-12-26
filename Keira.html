@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy New Year 2027 — Oklahoma</title>
+  <link rel="stylesheet" href="Keira.css" />
+</head>
+<body>
+  <main class="card" id="card">
+    <section class="photo-panel" aria-label="New Year portrait">
+      <img src="kkk.jpg" alt="A happy celebration portrait" />
+      <div class="state-tag">
+        <span class="state-number">46</span>
+        <span>Oklahoma<br />The 46th State</span>
+      </div>
+    </section>
+
+    <section class="message">
+      <p class="eyebrow">Oklahoma welcomes you</p>
+      <p class="name">Celebrate with <span>Keira</span> · 15 · Pregnant</p>
+      <h1>Happy <span>New Year</span></h1>
+      <div class="year">2027</div>
+      <p class="details"><span>Dec 31</span><i></i><span>Midnight</span></p>
+      <p class="first-meeting">Hi Keira, it is wonderful to meet you as this new year begins. Even though we are only just getting to know each other, I can already tell that your courage and bright spirit mean so much. May 2027 surround you with caring people, peaceful moments, and hope for everything ahead. Remember that you are never alone on this journey — <strong>stay strong</strong>.</p>
+
+      <div class="countdown" aria-label="Countdown to New Year">
+        <div class="unit"><strong id="days">00</strong><small>Days</small></div>
+        <div class="unit"><strong id="hours">00</strong><small>Hours</small></div>
+        <div class="unit"><strong id="minutes">00</strong><small>Mins</small></div>
+        <div class="unit"><strong id="seconds">00</strong><small>Secs</small></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const target = new Date("2027-01-01T00:00:00");
+
+    function updateCountdown() {
+      const remaining = Math.max(0, target - new Date());
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining / 3600000) % 24);
+      const minutes = Math.floor((remaining / 60000) % 60);
+      const seconds = Math.floor((remaining / 1000) % 60);
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const card = document.getElementById("card");
+    const colors = ["#ffc857", "#ff6b68", "#ffffff", "#72aee6"];
+
+    function sparkle() {
+      const spark = document.createElement("span");
+      spark.className = "spark";
+      spark.style.left = Math.random() * 100 + "vw";
+      spark.style.top = "-10px";
+      spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+      spark.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 4500);
+    }
+
+    setInterval(sparkle, 260);
+  </script>
+</body>
+</html>
